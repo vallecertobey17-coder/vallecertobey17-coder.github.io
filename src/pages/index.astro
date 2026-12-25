@@ -247,7 +247,7 @@ const statement = about.statement.split(/(\*[^*]+\*)/).map((s) => (s.startsWith(
                 {r.note && <p class="note">{r.note}</p>}
                 {r.work && <Strip items={r.work} group={`role-${r.role}`} label={`${r.role} work`} />}
               </div>
-              <span class="mono muted">{r.year}</span>
+              {r.year && <span class="mono muted">{r.year}</span>}
             </div>
           ))}
         </div>

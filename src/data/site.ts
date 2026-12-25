@@ -31,7 +31,7 @@ export const site = {
     'MyEventPlus',
     'Blissie',
     'Kvtrendz.ph',
-    'i-Connect Student Society',
+    'i-Connect (i-CSS)',
     'URS Binangonan USSG',
   ],
 

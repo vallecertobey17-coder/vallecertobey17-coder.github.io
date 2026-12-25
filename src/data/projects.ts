@@ -65,11 +65,11 @@ export const projects: Project[] = [
     cats: ['web', 'uiux'],
     tags: ['Web Development', 'UI/UX'],
     year: '2026',
-    client: 'i-Connect Student Society, URS Binangonan',
+    client: 'i-Connect (i-CSS), URS Binangonan',
     role: 'UI design & front-end development',
     tools: 'Design and code',
     summary:
-      'The official website of the i-Connect Student Society for A.Y. 2026–2027. It gives College of Computer Studies students one home for announcements, projects and activities, financial transparency, accomplishment reports, and the officer directory.',
+      'The official website of the i-Connect (i-CSS). It gives members one home for announcements, projects and activities, financial transparency, accomplishment reports, and the officer directory.',
     did: [
       'Designed the full interface in the NEXUS visual identity',
       'Developed and launched the site, live on Netlify',
@@ -88,12 +88,12 @@ export const projects: Project[] = [
     blurb: 'Logo, soft launch, and a full term of posts in one deep-blue, cosmic visual system.',
     cats: ['multimedia'],
     tags: ['Branding', 'Publication'],
-    year: 'A.Y. 2026–27',
-    client: 'i-Connect Student Society',
+    year: '2026',
+    client: 'i-Connect (i-CSS)',
     role: 'Brand identity & publication design',
     tools: 'Adobe Photoshop, Canva',
     summary:
-      'The visual identity for the i-Connect Student Society’s NEXUS term (A.Y. 2026–2027). It starts from a soft-launch logo and runs through the term’s posts: committee search, oath-taking, the IT.IS_START(); webinar, the NEXUSPATH roadmap, the Plugged-In Friday series, event highlights, greetings, the org jersey, and the printed bulletin board.',
+      'The visual identity for the i-Connect (i-CSS)’s NEXUS term (2026). It starts from a soft-launch logo and runs through the term’s posts: committee search, oath-taking, the IT.IS_START(); webinar, the NEXUSPATH roadmap, the Plugged-In Friday series, event highlights, greetings, the org jersey, and the printed bulletin board.',
     did: [
       'Designed the NEXUS logo and soft-launch reveal',
       'Built a consistent deep-blue, cosmic visual system for the term',
@@ -118,16 +118,16 @@ export const projects: Project[] = [
     blurb: 'A five-part IT Skills Competition campaign plus webinar, event, and seasonal posters.',
     cats: ['multimedia'],
     tags: ['Publication', 'Social media'],
-    year: 'A.Y. 2025–26',
-    client: 'i-Connect Student Society',
+    year: '2025 – 2026',
+    client: 'i-Connect (i-CSS)',
     role: 'Graphics Committee · publication design',
     tools: 'Adobe Photoshop, Canva',
     summary:
-      'Publication materials for the i-Connect Student Society’s Spark Forward term (A.Y. 2025–2026), including a five-part IT Skills Competition campaign in a playful 3D-block style, the Google Generative AI Accelerator Program, the URS 25th Founding Anniversary, the Hello World webinar, E-Games, College Days, and seasonal posts.',
+      'Publication materials for the i-Connect (i-CSS)’s Spark Forward term (2025–2026), including a five-part IT Skills Competition campaign in a playful 3D-block style, the Google Generative AI Accelerator Program, the URS 25th Founding Anniversary, the Hello World webinar, E-Games, CCS Days, and seasonal posts.',
     did: [
       'Designed a five-piece campaign for the IT Skills Competition',
       'Created posters for the Hello World webinar and E-Games competition',
-      'Designed the CCS College Days DP blast frame',
+      'Designed the CCS Days DP blast frame',
       'Created the poster for the Google Generative AI Accelerator Program with SmartBridge',
       'Designed the URS 25th Founding Anniversary representatives post',
       'Kept a consistent header and footer system across every post',
@@ -200,11 +200,11 @@ export const projects: Project[] = [
     cats: ['multimedia'],
     tags: ['Video editing', 'Motion'],
     year: '2026',
-    client: 'SMILECare · i-Connect Student Society',
+    client: 'SMILECare · i-Connect (i-CSS)',
     role: 'Video editing & motion graphics',
     tools: 'CapCut, Alight Motion, Adobe Premiere Pro, After Effects',
     summary:
-      'Edited and animated videos: a product video for SMILECare, an integrated health information system with AI-assisted inventory and scheduling, plus two teasers for the i-Connect Student Society: the NEXUSPATH roadmap logo reveal and a vertical Hackathon announcement.',
+      'Edited and animated videos: a product video for SMILECare, an integrated health information system with AI-assisted inventory and scheduling, plus two teasers for the i-Connect (i-CSS): the NEXUSPATH roadmap logo reveal and a vertical Hackathon announcement.',
     did: [
       'Edited a 1:40 product video that walks through SMILECare’s mobile app, AI health assistant, and operations dashboards',
       'Animated a 24-second NEXUSPATH logo reveal with light, particle, and zoom effects for the i-CSS roadmap announcement',
@@ -225,7 +225,7 @@ export const projects: Project[] = [
         src: '/videos/nexuspath-teaser.mp4',
         poster: w('nexuspath-teaser-poster'),
         title: 'NEXUSPATH teaser',
-        caption: 'Logo reveal for the i-Connect Student Society roadmap. 0:24.',
+        caption: 'Logo reveal for the i-Connect (i-CSS) roadmap. 0:24.',
         ratio: '4/3',
       },
       {

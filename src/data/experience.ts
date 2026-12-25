@@ -36,13 +36,14 @@ export const experience: Job[] = [
   {
     when: 'Mar – Aug 2026',
     type: 'Remote',
-    role: 'Ads Manager & Ad Resizer',
+    role: 'Graphic Designer, Ads Manager & Ad Resizer',
     org: 'MyEventPlus',
     sub: 'Event planning & community platform',
     logo: '/images/brand/myeventplus-logo.webp',
     logoFree: true,
-    peek: '/images/mep/mep-25.webp',
+    peek: '/images/mep/mep-26.webp',
     did: [
+      'Designed ad creatives for MyEventPlus',
       'Resized and recreated 200+ ad creatives across placements from 1″ to 8″',
       'Adapted English and Hebrew layouts for a wide range of local advertisers',
       'Managed ad assets from production through delivery',

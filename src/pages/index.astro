@@ -18,6 +18,10 @@ const ratioNum = (r: string) => { const [a, b] = r.split('/').map(Number); retur
 const inGroup = (id: string) => projects.filter((p) => p.cats[0] === id);
 const shownGroups = groups.filter((g) => inGroup(g.id).length > 0);
 const pieces = (p: (typeof projects)[number]) => p.pieces ?? `${p.gallery.length} ${p.gallery.length === 1 ? 'image' : 'pieces'}`;
+// Order of the project strip on the first screen (slugs from projects.ts).
+const featuredOrder = ['i-connect-nexus-website', 'the-phantom-merch', 'myeventplus-ads', 'nexus-identity', 'calori', 'video-edits', 'spark-forward', 'marketing-concepts'];
+const rank = (s: string) => { const i = featuredOrder.indexOf(s); return i < 0 ? 99 : i; };
+const featured = [...projects].sort((a, b) => rank(a.slug) - rank(b.slug));
 const pad = (n: number) => String(n).padStart(2, '0');
 const statement = about.statement.split(/(\*[^*]+\*)/).map((s) => (s.startsWith('*') ? { em: true, t: s.slice(1, -1) } : { em: false, t: s }));
 ---
@@ -34,6 +38,18 @@ const statement = about.statement.split(/(\*[^*]+\*)/).map((s) => (s.startsWith(
         <div class="name outline" aria-hidden="true"><span class="ln"><span>Tobey</span></span><span class="ln l2"><span>Vallecer</span></span></div>
       </div>
     </div>
+    <!-- PROJECT STRIP: visible on the first screen -->
+    <nav class="wrap hstrip" aria-label="Featured projects">
+      <div class="hstrip-head"><span class="mono">Selected projects · {projects.length}</span><a class="link" href="#work">See all work ↓</a></div>
+      <ul>
+        {featured.map((p) => (
+          <li><a href={`/work/${p.slug}/`}>
+            <div class="pthumb"><ProjectCover cover={p.cover} eager /></div>
+            <b>{p.short}</b><span class="mono muted">{p.kind}</span>
+          </a></li>
+        ))}
+      </ul>
+    </nav>
     <div class="wrap">
       <div class="hero-bottom">
         <div class="intro">
@@ -49,58 +65,6 @@ const statement = about.statement.split(/(\*[^*]+\*)/).map((s) => (s.startsWith(
       </div>
     </div>
   </section>
-
-  <!-- TOOLS CAROUSEL -->
-  <section class="wrap tools-band" id="tools" aria-labelledby="tools-h">
-    <div class="tools-head"><h2 class="mono muted" id="tools-h">Tools I work with · {tools.length}</h2><button class="pp mono" id="ppBtn" type="button" aria-pressed="false">❚❚ Pause</button></div>
-    <div class="tcar">
-      <div class="ttrack" id="ttrack">
-        {[0, 1].map((copy) => tools.map((t) => (
-          <div class="ttile" aria-hidden={copy === 1 ? 'true' : undefined}>
-            <div class="top">
-              {t.icon && icons[t.icon] ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[t.icon]} /></svg> : <span class="mg" aria-hidden="true">{t.badge}</span>}
-              <span class="grp">{t.group}</span>
-            </div>
-            <b>{t.name}</b>
-          </div>
-        )))}
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap">
-    <div class="pillars">
-      {site.pillars.map((p, i) => <div class="pillar"><span class="mono muted">Pillar {pad(i + 1)}</span><h3>{p.title}</h3><p>{p.text}</p></div>)}
-    </div>
-  </div>
-  <div class="marquee" aria-label="Clients and organizations I've worked with">
-    <div class="track">
-      {[0, 1].map((copy) => site.clients.map((c) => <span aria-hidden={copy === 1 ? 'true' : undefined}>{c}</span>))}
-    </div>
-  </div>
-
-  <!-- FEATURED VIDEOS -->
-  {reel.length > 0 && (
-    <section class="block reel" id="reel" aria-labelledby="reel-h">
-      <div class="wrap">
-        <div class="reel-head reveal">
-          <span class="mono muted">Featured edits</span>
-          <h2 id="reel-h">Motion &amp; Video</h2>
-          <a class="link" href={`/work/${reelProject!.slug}/`}>See the project →</a>
-        </div>
-        <div class="reel-row">
-          {reel.map((v) => (
-            <figure class={`reel-item ${ratioNum(v.ratio) >= 1.5 ? 'is-wide' : ratioNum(v.ratio) < 1 ? 'is-tall' : 'is-std'}`} style={`--grow:${ratioNum(v.ratio).toFixed(4)};--r:${ratioNum(v.ratio).toFixed(4)}`}>
-              <video class="reel-v" muted loop playsinline controls preload="metadata" poster={v.poster} style={`aspect-ratio:${v.ratio}`} aria-label={v.title}>
-                <source src={v.src} type="video/mp4" />
-              </video>
-              <figcaption><b>{v.title}</b><span class="muted">{v.caption}</span></figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   <!-- WORK -->
   <section class="block" id="work" aria-labelledby="work-h">
@@ -168,6 +132,58 @@ const statement = about.statement.split(/(\*[^*]+\*)/).map((s) => (s.startsWith(
       </div>
     </div>
   </section>
+
+  <!-- FEATURED VIDEOS -->
+  {reel.length > 0 && (
+    <section class="block reel" id="reel" aria-labelledby="reel-h">
+      <div class="wrap">
+        <div class="reel-head reveal">
+          <span class="mono muted">Featured edits</span>
+          <h2 id="reel-h">Motion &amp; Video</h2>
+          <a class="link" href={`/work/${reelProject!.slug}/`}>See the project →</a>
+        </div>
+        <div class="reel-row">
+          {reel.map((v) => (
+            <figure class={`reel-item ${ratioNum(v.ratio) >= 1.5 ? 'is-wide' : ratioNum(v.ratio) < 1 ? 'is-tall' : 'is-std'}`} style={`--grow:${ratioNum(v.ratio).toFixed(4)};--r:${ratioNum(v.ratio).toFixed(4)}`}>
+              <video class="reel-v" muted loop playsinline controls preload="metadata" poster={v.poster} style={`aspect-ratio:${v.ratio}`} aria-label={v.title}>
+                <source src={v.src} type="video/mp4" />
+              </video>
+              <figcaption><b>{v.title}</b><span class="muted">{v.caption}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- TOOLS CAROUSEL -->
+  <section class="wrap tools-band" id="tools" aria-labelledby="tools-h">
+    <div class="tools-head"><h2 class="mono muted" id="tools-h">Tools I work with · {tools.length}</h2><button class="pp mono" id="ppBtn" type="button" aria-pressed="false">❚❚ Pause</button></div>
+    <div class="tcar">
+      <div class="ttrack" id="ttrack">
+        {[0, 1].map((copy) => tools.map((t) => (
+          <div class="ttile" aria-hidden={copy === 1 ? 'true' : undefined}>
+            <div class="top">
+              {t.icon && icons[t.icon] ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[t.icon]} /></svg> : <span class="mg" aria-hidden="true">{t.badge}</span>}
+              <span class="grp">{t.group}</span>
+            </div>
+            <b>{t.name}</b>
+          </div>
+        )))}
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="pillars">
+      {site.pillars.map((p, i) => <div class="pillar"><span class="mono muted">Pillar {pad(i + 1)}</span><h3>{p.title}</h3><p>{p.text}</p></div>)}
+    </div>
+  </div>
+  <div class="marquee" aria-label="Clients and organizations I've worked with">
+    <div class="track">
+      {[0, 1].map((copy) => site.clients.map((c) => <span aria-hidden={copy === 1 ? 'true' : undefined}>{c}</span>))}
+    </div>
+  </div>
 
   <!-- ABOUT -->
   <section class="block" id="about" aria-labelledby="about-h" style="padding-top:0">

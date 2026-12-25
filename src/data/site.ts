@@ -17,7 +17,7 @@ export const site = {
   roles: ['Multimedia Creative', 'UI/UX Designer', 'Web Developer', 'Virtual Assistant', 'Freelancer'],
 
   intro:
-    "I'm a multimedia creative, UI/UX designer, and web developer from the Philippines, working with clients and teams locally and worldwide. I pick up a brief quickly and turn it into polished work, from campaign graphics and merch to interfaces and live websites.",
+    "I'm a multimedia creative, UI/UX designer, and web developer from the Philippines. I've worked with clients and teams locally and worldwide. I pick up a brief quickly and turn it into polished work, from campaign graphics and merch to interfaces and live websites.",
 
   pillars: [
     { title: 'Creative', text: 'Ideas with a point of view, made to stop the scroll and stay on brand.' },

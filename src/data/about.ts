@@ -5,7 +5,7 @@ export const about = {
   paragraphs: [
     "I'm Tobey Vallecer, a multimedia creative who also designs interfaces and writes code. My work covers fight merch for a professional boxer, 200+ ad creatives for an events platform, product labels for a skincare brand, and the full identity and official website of the i-Connect computing society.",
     'My strength is simple: I understand instructions quickly and execute them efficiently, so projects keep moving. Officer roles in organizations taught me to keep design, deadlines, and people in sync.',
-    "Right now I'm taking on more projects and new clients, locally and internationally.",
+    "I'm available for new projects and clients, locally and internationally.",
   ],
   facts: [
     { label: 'Based in', value: 'Rizal, Philippines' },

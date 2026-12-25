@@ -226,3 +226,40 @@ if (form) {
     }
   });
 }
+
+/* ---------- Project carousel: advances on its own, with arrows, swipe, and pause ---------- */
+const car = document.getElementById('pcar');
+const carTrack = document.getElementById('pcarTrack');
+if (car && carTrack) {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const toggle = car.querySelector<HTMLButtonElement>('[data-car="toggle"]')!;
+  let playing = !still;
+  let held = false; // pointer or keyboard focus is on the carousel
+  let resumeAt = 0; // short rest after a swipe or arrow click
+  const go = (dir: number) => {
+    const [a, b] = Array.from(carTrack.children) as HTMLElement[];
+    const step = b.offsetLeft - a.offsetLeft;
+    const max = carTrack.scrollWidth - carTrack.clientWidth;
+    const x = carTrack.scrollLeft;
+    const left = dir > 0 ? (x >= max - 4 ? 0 : x + step) : (x <= 4 ? max : x - step);
+    carTrack.scrollTo({ left, behavior: still ? 'auto' : 'smooth' });
+  };
+  const rest = () => { resumeAt = Date.now() + 6000; };
+  const paint = () => {
+    toggle.textContent = playing ? '❚❚' : '▶';
+    toggle.setAttribute('aria-label', playing ? 'Pause project carousel' : 'Play project carousel');
+  };
+  toggle.addEventListener('click', () => { playing = !playing; resumeAt = 0; paint(); });
+  car.querySelector('[data-car="prev"]')!.addEventListener('click', () => { rest(); go(-1); });
+  car.querySelector('[data-car="next"]')!.addEventListener('click', () => { rest(); go(1); });
+  carTrack.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') held = true; });
+  carTrack.addEventListener('pointerleave', () => { held = false; });
+  carTrack.addEventListener('focusin', () => { held = true; });
+  carTrack.addEventListener('focusout', () => { held = false; });
+  carTrack.addEventListener('touchstart', rest, { passive: true });
+  carTrack.addEventListener('wheel', rest, { passive: true });
+  paint();
+  setInterval(() => {
+    if (playing && !held && !document.hidden && Date.now() > resumeAt && car.getBoundingClientRect().bottom > 0) go(1);
+  }, 3200);
+}

@@ -39,9 +39,14 @@ const statement = about.statement.split(/(\*[^*]+\*)/).map((s) => (s.startsWith(
       </div>
     </div>
     <!-- PROJECT STRIP: visible on the first screen -->
-    <nav class="wrap hstrip" aria-label="Featured projects">
-      <div class="hstrip-head"><span class="mono">Selected projects · {projects.length}</span><a class="link" href="#work">See all work ↓</a></div>
-      <ul>
+    <nav class="wrap hstrip" id="pcar" aria-label="Featured projects">
+      <div class="hstrip-head"><span class="mono">Selected projects · {projects.length}</span><div class="hstrip-ctl">
+          <a class="link" href="#work">See all work ↓</a>
+          <button class="cbtn" type="button" data-car="toggle" aria-label="Pause project carousel">❚❚</button>
+          <button class="cbtn" type="button" data-car="prev" aria-label="Previous projects">←</button>
+          <button class="cbtn" type="button" data-car="next" aria-label="Next projects">→</button>
+        </div></div>
+      <ul id="pcarTrack">
         {featured.map((p) => (
           <li><a href={`/work/${p.slug}/`}>
             <div class="pthumb"><ProjectCover cover={p.cover} eager /></div>

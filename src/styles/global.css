@@ -539,3 +539,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 28px;overflow:hidden}
   .hstrip{padding-top:4px}
   .hstrip li{flex-basis:62vw}
 }
+
+/* Project carousel controls */
+.hstrip-head{align-items:center}
+.hstrip-ctl{display:flex;align-items:center;gap:8px}
+.hstrip-ctl .link{margin-right:12px}
+.cbtn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);color:var(--frost);font-size:14px;transition:border-color .3s}
+.cbtn:hover,.cbtn:focus-visible{border-color:var(--fog)}
+.cbtn[data-car="toggle"]{font-size:10px}
+.hstrip ul{scrollbar-width:none;scroll-snap-type:x mandatory;padding-bottom:0}
+.hstrip ul::-webkit-scrollbar{display:none}
+@media (max-width:760px){
+  .hstrip-ctl .link{display:none}
+  .cbtn{width:40px;height:40px}
+}

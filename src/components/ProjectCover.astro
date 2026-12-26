@@ -12,8 +12,8 @@ const teePath = 'M128 22 L166 8 Q200 38 234 8 L272 22 L382 74 L346 156 L302 136 
   </div>
 )}
 {cover.type === 'browser' && (
-  <div class="fill" style="background:radial-gradient(circle at 70% 0,#1d2b5c,#070a16 70%)">
-    <div class="browser"><div class="bar"><i></i><i></i><i></i><em>{cover.url}</em></div><img src={cover.src} alt="" loading={loading} decoding="async"></div>
+  <div class="fill" style={`background:${cover.bg ?? 'radial-gradient(circle at 70% 0,#1d2b5c,#070a16 70%)'}`}>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><em>{cover.url}</em></div><img src={cover.src} alt="" loading={loading} decoding="async" style={cover.position ? `object-position:${cover.position}` : undefined}></div>
     {cover.mobile && <img class="phone" src={cover.mobile} alt="" loading={loading} decoding="async">}
   </div>
 )}

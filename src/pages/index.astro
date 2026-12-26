@@ -19,7 +19,7 @@ const inGroup = (id: string) => projects.filter((p) => p.cats[0] === id);
 const shownGroups = groups.filter((g) => inGroup(g.id).length > 0);
 const pieces = (p: (typeof projects)[number]) => p.pieces ?? `${p.gallery.length} ${p.gallery.length === 1 ? 'image' : 'pieces'}`;
 // Order of the project strip on the first screen (slugs from projects.ts).
-const featuredOrder = ['i-connect-nexus-website', 'the-phantom-merch', 'myeventplus-ads', 'nexus-identity', 'calori', 'video-edits', 'spark-forward', 'marketing-concepts'];
+const featuredOrder = ['smilecare', 'i-connect-nexus-website', 'abay-abay', 'the-phantom-merch', 'myeventplus-ads', 'nexus-identity', 'calori', 'video-edits', 'spark-forward', 'marketing-concepts'];
 const rank = (s: string) => { const i = featuredOrder.indexOf(s); return i < 0 ? 99 : i; };
 const featured = [...projects].sort((a, b) => rank(a.slug) - rank(b.slug));
 const pad = (n: number) => String(n).padStart(2, '0');

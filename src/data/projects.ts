@@ -20,7 +20,7 @@
 
 export type Cover =
   | { type: 'image'; src: string; bg?: string; position?: string }
-  | { type: 'browser'; src: string; mobile?: string; url: string }
+  | { type: 'browser'; src: string; mobile?: string; url: string; bg?: string; position?: string }
   | { type: 'tees'; designs: string[] }
   | { type: 'banners'; images: string[] }
   | { type: 'collage'; images: string[] }
@@ -79,6 +79,56 @@ export const projects: Project[] = [
     links: [{ text: 'Visit live site', url: 'https://i-connect-nexus.netlify.app' }],
     cover: { type: 'browser', src: w('ic-home'), mobile: w('ic-mobile'), url: 'i-connect-nexus.netlify.app' },
     gallery: ['ic-home', 'ic-projects', 'ic-officers', 'ic-transparency', 'ic-mobile'].map(w),
+  },
+  {
+    slug: 'smilecare',
+    title: 'SMILECare Health Information System',
+    short: 'SMILECare Health App',
+    kind: 'Web app (PWA)',
+    pieces: '6 screens shown',
+    blurb: 'An installable health app prototype for the Rolling Botika service of Taytay, Rizal. TCRIS 2026 official finalist.',
+    cats: ['web', 'uiux'],
+    tags: ['Web App', 'PWA', 'UI/UX'],
+    year: '2026',
+    client: 'Prototype for the Rolling Botika services of Taytay, Rizal',
+    role: 'Team project (IPv6, five members)',
+    tools: 'React, TypeScript, Node.js, MySQL',
+    summary:
+      'SMILECare is a working prototype for the Rolling Botika mobile health service of Taytay, Rizal. Residents can book appointments, follow their E-Pila queue number, and show a QR health ID. Health staff can manage medicine inventory, dispensing, and reports. Our team, IPv6, was named an official finalist at TCRIS 2026.',
+    did: [
+      'Worked as part of IPv6, a team of five',
+      'Edited the SMILECare product video',
+      'As a team: resident app for booking, E-Pila queue tracking, and QR health ID',
+      'As a team: staff dashboard for inventory, dispensing, and analytics',
+    ],
+    links: [{ text: 'Visit live app', url: 'https://smilecare-ig0o.onrender.com/#home' }],
+    note: 'Prototype shown with sample data. The live app may take up to a minute to wake up on the first visit.',
+    cover: { type: 'browser', src: w('smilecare-home'), mobile: w('smilecare-mobile'), url: 'smilecare-ig0o.onrender.com', bg: 'radial-gradient(circle at 70% 0,#8fd0f5,#1779ba 75%)' },
+    gallery: ['smilecare-home', 'smilecare-dashboard', 'smilecare-inventory', 'smilecare-analytics', 'smilecare-mobile', 'smilecare-mobile-booking'].map(w),
+  },
+  {
+    slug: 'abay-abay',
+    title: 'Abay-Abay Repair Shop Website',
+    short: 'Abay-Abay Repair Shop',
+    kind: 'Website',
+    pieces: '5 screens shown',
+    blurb: 'A responsive website for a carburetor and engine repair shop serving mini cabs and multicabs in Cebu.',
+    cats: ['web', 'uiux'],
+    tags: ['Web Development', 'UI/UX'],
+    year: '2026',
+    client: 'Abay-Abay Carburador & Engine Repair Shop, Naga City, Cebu',
+    role: 'Web design & front-end development',
+    tools: 'HTML, CSS',
+    summary:
+      'A responsive website for a carburetor and engine repair shop that works on mini cabs and multicabs. Customers can browse services, look through a sample parts catalog, and find the shop’s contact details and hours. The dark and amber look is built around a photo of the shop yard.',
+    did: [
+      'Designed the interface in a dark and amber workshop style',
+      'Built the responsive site for phone and desktop',
+      'Organized services, parts, workshop, and contact information into clear sections',
+    ],
+    links: [{ text: 'Visit live site', url: 'https://abay-abay-repair-shop.infinityfree.io/' }],
+    cover: { type: 'browser', src: w('abay-abay-home'), mobile: w('abay-abay-mobile'), url: 'abay-abay-repair-shop.infinityfree.io', bg: 'radial-gradient(circle at 70% 0,#f4b33f,#7a3d06 60%,#1a0d05)', position: 'left top' },
+    gallery: ['abay-abay-home', 'abay-abay-services', 'abay-abay-parts', 'abay-abay-catalog', 'abay-abay-mobile'].map(w),
   },
   {
     slug: 'nexus-identity',
@@ -291,5 +341,5 @@ export const projects: Project[] = [
 export const groups = [
   { id: 'multimedia', label: 'Multimedia & Design', desc: 'Publication materials, branding, merch, and ad production.' },
   { id: 'uiux', label: 'UI/UX Design', desc: 'App and interface design, from user flow to final screens.' },
-  { id: 'web', label: 'Web Development', desc: 'Websites I designed and coded, live on the web.' },
+  { id: 'web', label: 'Web Development', desc: 'Websites and web apps, live on the web.' },
 ] as const;
